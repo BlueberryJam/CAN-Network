@@ -1,0 +1,439 @@
+LIN_description_file;
+
+LIN_protocol_version = "2.2";
+LIN_language_version = "2.2";
+LIN_speed = 19.2 kbps;
+Channel_name = "Vehicle_LIN";
+
+Nodes {
+  Master: PCSim, 5 ms, 0.1 ms;
+  Slaves: REXGEN;
+}
+
+Signals {
+  EngineSpeed: 16, 0, PCSim, REXGEN;
+  EngineTorque: 16, 0, PCSim, REXGEN;
+  ThrottlePosition: 8, 0, PCSim, REXGEN;
+  AcceleratorPedal: 8, 0, PCSim, REXGEN;
+  EngineLoad: 8, 0, PCSim, REXGEN;
+  EngineRunning: 1, 0, PCSim, REXGEN;
+  PT_AliveCounter: 4, 0, PCSim, REXGEN;
+  CoolantTemp: 8, 0, PCSim, REXGEN;
+  OilTemp: 8, 0, PCSim, REXGEN;
+  IntakeAirTemp: 8, 0, PCSim, REXGEN;
+  FuelRate: 16, 0, PCSim, REXGEN;
+  ManifoldPressure: 16, 0, PCSim, REXGEN;
+  PT_TempAliveCounter: 4, 0, PCSim, REXGEN;
+  SelectedGear: 8, 0, PCSim, REXGEN;
+  ActualGear: 8, 0, PCSim, REXGEN;
+  GearShiftActive: 1, 0, PCSim, REXGEN;
+  ClutchSlip: 8, 0, PCSim, REXGEN;
+  TorqueConverterLockup: 1, 0, PCSim, REXGEN;
+  TransmissionMode: 4, 0, PCSim, REXGEN;
+  TR_AliveCounter: 4, 0, PCSim, REXGEN;
+  TransmissionOilTemp: 8, 0, PCSim, REXGEN;
+  GearboxInputSpeed: 16, 0, PCSim, REXGEN;
+  GearboxOutputSpeed: 16, 0, PCSim, REXGEN;
+  ShiftRequest: 4, 0, PCSim, REXGEN;
+  TR_TempAliveCounter: 4, 0, PCSim, REXGEN;
+  WheelSpeedFL: 16, 0, PCSim, REXGEN;
+  WheelSpeedFR: 16, 0, PCSim, REXGEN;
+  WheelSpeedRL: 16, 0, PCSim, REXGEN;
+  WheelSpeedRR: 16, 0, PCSim, REXGEN;
+  BrakePressure: 16, 0, PCSim, REXGEN;
+  SteeringAngle: 16, 0, PCSim, REXGEN;
+  YawRate: 16, 0, PCSim, REXGEN;
+  LateralAcceleration: 16, 0, PCSim, REXGEN;
+  DoorOpenFL: 1, 0, PCSim, REXGEN;
+  DoorOpenFR: 1, 0, PCSim, REXGEN;
+  DoorOpenRL: 1, 0, PCSim, REXGEN;
+  DoorOpenRR: 1, 0, PCSim, REXGEN;
+  TrunkOpen: 1, 0, PCSim, REXGEN;
+  HoodOpen: 1, 0, PCSim, REXGEN;
+  CentralLockState: 4, 0, PCSim, REXGEN;
+  SeatbeltDriver: 1, 0, PCSim, REXGEN;
+  SeatbeltPassenger: 1, 0, PCSim, REXGEN;
+  WindowPositionFL: 8, 0, PCSim, REXGEN;
+  WindowPositionFR: 8, 0, PCSim, REXGEN;
+  BD_AccessAliveCounter: 4, 0, PCSim, REXGEN;
+  HeadlampState: 4, 0, PCSim, REXGEN;
+  IndicatorLeft: 1, 0, PCSim, REXGEN;
+  IndicatorRight: 1, 0, PCSim, REXGEN;
+  BrakeLight: 1, 0, PCSim, REXGEN;
+  ReverseLight: 1, 0, PCSim, REXGEN;
+  WiperState: 4, 0, PCSim, REXGEN;
+  RainIntensity: 8, 0, PCSim, REXGEN;
+  AmbientLightLevel: 16, 0, PCSim, REXGEN;
+  BD_LightAliveCounter: 4, 0, PCSim, REXGEN;
+  CabinTempFront: 8, 0, PCSim, REXGEN;
+  CabinTempRear: 8, 0, PCSim, REXGEN;
+  AmbientTemp: 8, 0, PCSim, REXGEN;
+  SetTempDriver: 8, 0, PCSim, REXGEN;
+  SetTempPassenger: 8, 0, PCSim, REXGEN;
+  SolarLoad: 8, 0, PCSim, REXGEN;
+  HVAC_AliveCounter: 4, 0, PCSim, REXGEN;
+  FanSpeed: 8, 0, PCSim, REXGEN;
+  CompressorLoad: 8, 0, PCSim, REXGEN;
+  VentMode: 4, 0, PCSim, REXGEN;
+  RecirculationActive: 1, 0, PCSim, REXGEN;
+  DefrostActive: 1, 0, PCSim, REXGEN;
+  BlowerVoltage: 16, 0, PCSim, REXGEN;
+  HVAC_ControlAliveCounter: 4, 0, PCSim, REXGEN;
+  BatteryVoltage12V: 16, 0, PCSim, REXGEN;
+  BatteryCurrent12V: 16, 0, PCSim, REXGEN;
+  BatterySoc12V: 8, 0, PCSim, REXGEN;
+  AlternatorLoad: 8, 0, PCSim, REXGEN;
+  ChargingActive: 1, 0, PCSim, REXGEN;
+  BAT_AliveCounter: 4, 0, PCSim, REXGEN;
+  ElectricalLoad: 16, 0, PCSim, REXGEN;
+  BatteryTemp12V: 8, 0, PCSim, REXGEN;
+  StarterRequest: 1, 0, PCSim, REXGEN;
+  LowVoltageWarning: 1, 0, PCSim, REXGEN;
+  EnergySavingMode: 1, 0, PCSim, REXGEN;
+  BAT_PowerAliveCounter: 4, 0, PCSim, REXGEN;
+  CruiseEnabled: 1, 0, PCSim, REXGEN;
+  CruiseSetSpeed: 16, 0, PCSim, REXGEN;
+  LeadObjectDistance: 16, 0, PCSim, REXGEN;
+  LeadObjectRelSpeed: 16, 0, PCSim, REXGEN;
+  ADAS_CruiseAliveCounter: 4, 0, PCSim, REXGEN;
+  LaneAssistAvailable: 1, 0, PCSim, REXGEN;
+  LaneOffset: 16, 0, PCSim, REXGEN;
+  LeftLaneConfidence: 8, 0, PCSim, REXGEN;
+  RightLaneConfidence: 8, 0, PCSim, REXGEN;
+  BlindSpotLeft: 1, 0, PCSim, REXGEN;
+  BlindSpotRight: 1, 0, PCSim, REXGEN;
+  ADAS_LaneAliveCounter: 4, 0, PCSim, REXGEN;
+  Odometer: 32, 0, PCSim, REXGEN;
+  TripDistance: 16, 0, PCSim, REXGEN;
+  OutsideTempDisplay: 8, 0, PCSim, REXGEN;
+  INFO_DisplayAliveCounter: 4, 0, PCSim, REXGEN;
+  MediaSource: 4, 0, PCSim, REXGEN;
+  VolumeLevel: 8, 0, PCSim, REXGEN;
+  NavigationActive: 1, 0, PCSim, REXGEN;
+  PhoneConnected: 1, 0, PCSim, REXGEN;
+  ScreenBrightness: 8, 0, PCSim, REXGEN;
+  INFO_MediaAliveCounter: 4, 0, PCSim, REXGEN;
+  PowertrainWarning: 1, 0, PCSim, REXGEN;
+  ChassisWarning: 1, 0, PCSim, REXGEN;
+  BodyWarning: 1, 0, PCSim, REXGEN;
+  BatteryWarning: 1, 0, PCSim, REXGEN;
+  DiagnosticSession: 4, 0, PCSim, REXGEN;
+  FaultCodeCount: 8, 0, PCSim, REXGEN;
+  NetworkLoadEstimate: 8, 0, PCSim, REXGEN;
+  DIAG_HealthAliveCounter: 4, 0, PCSim, REXGEN;
+  IgnitionCycles: 16, 0, PCSim, REXGEN;
+  UptimeSeconds: 32, 0, PCSim, REXGEN;
+  CommunicationErrorCount: 8, 0, PCSim, REXGEN;
+  DIAG_CounterAliveCounter: 4, 0, PCSim, REXGEN;
+  VehicleSpeed: 16, 0, PCSim, REXGEN;
+  IgnitionMode: 4, 0, PCSim, REXGEN;
+  VehicleMode: 4, 0, PCSim, REXGEN;
+  ParkingBrakeActive: 1, 0, PCSim, REXGEN;
+  DriveReady: 1, 0, PCSim, REXGEN;
+  RoadGradient: 16, 0, PCSim, REXGEN;
+  GW_StateAliveCounter: 4, 0, PCSim, REXGEN;
+  GatewayHeartbeat: 16, 0, PCSim, REXGEN;
+  SimTimeSeconds: 32, 0, PCSim, REXGEN;
+  ScenarioId: 8, 0, PCSim, REXGEN;
+  GW_HeartbeatAliveCounter: 4, 0, PCSim, REXGEN;
+}
+
+Frames {
+  PT_EngineStatus: 16, PCSim, 8 {
+    EngineSpeed, 0;
+    EngineTorque, 16;
+    ThrottlePosition, 32;
+    AcceleratorPedal, 40;
+    EngineLoad, 48;
+    EngineRunning, 56;
+    PT_AliveCounter, 60;
+  }
+  PT_Temperatures: 17, PCSim, 8 {
+    CoolantTemp, 0;
+    OilTemp, 8;
+    IntakeAirTemp, 16;
+    FuelRate, 24;
+    ManifoldPressure, 40;
+    PT_TempAliveCounter, 60;
+  }
+  TR_GearStatus: 18, PCSim, 8 {
+    SelectedGear, 0;
+    ActualGear, 8;
+    GearShiftActive, 16;
+    ClutchSlip, 24;
+    TorqueConverterLockup, 32;
+    TransmissionMode, 40;
+    TR_AliveCounter, 60;
+  }
+  TR_ThermalStatus: 19, PCSim, 8 {
+    TransmissionOilTemp, 0;
+    GearboxInputSpeed, 8;
+    GearboxOutputSpeed, 24;
+    ShiftRequest, 40;
+    TR_TempAliveCounter, 60;
+  }
+  CH_WheelSpeeds: 20, PCSim, 8 {
+    WheelSpeedFL, 0;
+    WheelSpeedFR, 16;
+    WheelSpeedRL, 32;
+    WheelSpeedRR, 48;
+  }
+  CH_Dynamics: 21, PCSim, 8 {
+    BrakePressure, 0;
+    SteeringAngle, 16;
+    YawRate, 32;
+    LateralAcceleration, 48;
+  }
+  BD_AccessStatus: 22, PCSim, 8 {
+    DoorOpenFL, 0;
+    DoorOpenFR, 1;
+    DoorOpenRL, 2;
+    DoorOpenRR, 3;
+    TrunkOpen, 4;
+    HoodOpen, 5;
+    CentralLockState, 8;
+    SeatbeltDriver, 16;
+    SeatbeltPassenger, 17;
+    WindowPositionFL, 24;
+    WindowPositionFR, 32;
+    BD_AccessAliveCounter, 60;
+  }
+  BD_LightingStatus: 23, PCSim, 8 {
+    HeadlampState, 0;
+    IndicatorLeft, 4;
+    IndicatorRight, 5;
+    BrakeLight, 6;
+    ReverseLight, 7;
+    WiperState, 8;
+    RainIntensity, 16;
+    AmbientLightLevel, 24;
+    BD_LightAliveCounter, 60;
+  }
+  HVAC_CabinStatus: 24, PCSim, 8 {
+    CabinTempFront, 0;
+    CabinTempRear, 8;
+    AmbientTemp, 16;
+    SetTempDriver, 24;
+    SetTempPassenger, 32;
+    SolarLoad, 40;
+    HVAC_AliveCounter, 60;
+  }
+  HVAC_ControlStatus: 25, PCSim, 8 {
+    FanSpeed, 0;
+    CompressorLoad, 8;
+    VentMode, 16;
+    RecirculationActive, 20;
+    DefrostActive, 21;
+    BlowerVoltage, 24;
+    HVAC_ControlAliveCounter, 60;
+  }
+  BAT12_Status: 26, PCSim, 8 {
+    BatteryVoltage12V, 0;
+    BatteryCurrent12V, 16;
+    BatterySoc12V, 32;
+    AlternatorLoad, 40;
+    ChargingActive, 48;
+    BAT_AliveCounter, 60;
+  }
+  BAT12_PowerStatus: 27, PCSim, 8 {
+    ElectricalLoad, 0;
+    BatteryTemp12V, 16;
+    StarterRequest, 24;
+    LowVoltageWarning, 25;
+    EnergySavingMode, 26;
+    BAT_PowerAliveCounter, 60;
+  }
+  ADAS_CruiseStatus: 28, PCSim, 8 {
+    CruiseEnabled, 0;
+    CruiseSetSpeed, 8;
+    LeadObjectDistance, 24;
+    LeadObjectRelSpeed, 40;
+    ADAS_CruiseAliveCounter, 60;
+  }
+  ADAS_LaneStatus: 29, PCSim, 8 {
+    LaneAssistAvailable, 0;
+    LaneOffset, 8;
+    LeftLaneConfidence, 24;
+    RightLaneConfidence, 32;
+    BlindSpotLeft, 40;
+    BlindSpotRight, 41;
+    ADAS_LaneAliveCounter, 60;
+  }
+  INFO_DisplayStatus: 30, PCSim, 8 {
+    Odometer, 0;
+    TripDistance, 32;
+    OutsideTempDisplay, 48;
+    INFO_DisplayAliveCounter, 60;
+  }
+  INFO_MediaStatus: 31, PCSim, 8 {
+    MediaSource, 0;
+    VolumeLevel, 8;
+    NavigationActive, 16;
+    PhoneConnected, 17;
+    ScreenBrightness, 24;
+    INFO_MediaAliveCounter, 60;
+  }
+  DIAG_HealthStatus: 32, PCSim, 8 {
+    PowertrainWarning, 0;
+    ChassisWarning, 1;
+    BodyWarning, 2;
+    BatteryWarning, 3;
+    DiagnosticSession, 8;
+    FaultCodeCount, 16;
+    NetworkLoadEstimate, 24;
+    DIAG_HealthAliveCounter, 60;
+  }
+  DIAG_CounterStatus: 33, PCSim, 8 {
+    IgnitionCycles, 0;
+    UptimeSeconds, 16;
+    CommunicationErrorCount, 48;
+    DIAG_CounterAliveCounter, 60;
+  }
+  GW_VehicleState: 34, PCSim, 8 {
+    VehicleSpeed, 0;
+    IgnitionMode, 16;
+    VehicleMode, 20;
+    ParkingBrakeActive, 24;
+    DriveReady, 25;
+    RoadGradient, 32;
+    GW_StateAliveCounter, 60;
+  }
+  GW_Heartbeat: 35, PCSim, 8 {
+    GatewayHeartbeat, 0;
+    SimTimeSeconds, 16;
+    ScenarioId, 48;
+    GW_HeartbeatAliveCounter, 60;
+  }
+}
+
+Node_attributes {
+  REXGEN {
+    LIN_protocol = "2.2";
+    configured_NAD = 0x01;
+    initial_NAD = 0x01;
+    product_id = 0x0000, 0x0000, 0;
+    P2_min = 50 ms;
+    ST_min = 0 ms;
+    N_As_timeout = 1000 ms;
+    N_Cr_timeout = 1000 ms;
+    configurable_frames {
+      PT_EngineStatus;
+      PT_Temperatures;
+      TR_GearStatus;
+      TR_ThermalStatus;
+      CH_WheelSpeeds;
+      CH_Dynamics;
+      BD_AccessStatus;
+      BD_LightingStatus;
+      HVAC_CabinStatus;
+      HVAC_ControlStatus;
+      BAT12_Status;
+      BAT12_PowerStatus;
+      ADAS_CruiseStatus;
+      ADAS_LaneStatus;
+      INFO_DisplayStatus;
+      INFO_MediaStatus;
+      DIAG_HealthStatus;
+      DIAG_CounterStatus;
+      GW_VehicleState;
+      GW_Heartbeat;
+    }
+  }
+}
+
+Schedule_tables {
+  VehicleSchedule {
+    PT_EngineStatus delay 20 ms;
+    PT_Temperatures delay 100 ms;
+    TR_GearStatus delay 50 ms;
+    TR_ThermalStatus delay 100 ms;
+    CH_WheelSpeeds delay 20 ms;
+    CH_Dynamics delay 20 ms;
+    BD_AccessStatus delay 200 ms;
+    BD_LightingStatus delay 100 ms;
+    HVAC_CabinStatus delay 500 ms;
+    HVAC_ControlStatus delay 200 ms;
+    BAT12_Status delay 100 ms;
+    BAT12_PowerStatus delay 500 ms;
+    ADAS_CruiseStatus delay 100 ms;
+    ADAS_LaneStatus delay 50 ms;
+    INFO_DisplayStatus delay 1000 ms;
+    INFO_MediaStatus delay 1000 ms;
+    DIAG_HealthStatus delay 500 ms;
+    DIAG_CounterStatus delay 1000 ms;
+    GW_VehicleState delay 20 ms;
+    GW_Heartbeat delay 1000 ms;
+  }
+}
+
+Signal_encoding_types {
+  Enc_EngineSpeed { physical_value, 0, 8000, 0.125, 0, "rpm"; }
+  Enc_EngineTorque { physical_value, -500, 1000, 0.5, 0, "Nm"; }
+  Enc_Percent_04 { physical_value, 0, 100, 0.4, 0, "%"; }
+  Enc_Boolean { logical_value, 0, "Inactive"; logical_value, 1, "Active"; }
+  Enc_Counter4 { physical_value, 0, 15, 1, 0, ""; }
+  Enc_TempDegC_1_Offset40 { physical_value, -40, 215, 1, -40, "degC"; }
+  Enc_FuelRate { physical_value, 0, 120, 0.01, 0, "L/h"; }
+  Enc_ManifoldPressure { physical_value, 0, 300, 0.1, 0, "kPa"; }
+  Enc_Gear { physical_value, 0, 8, 1, 0, ""; }
+  Enc_Mode4 { physical_value, 0, 15, 1, 0, ""; }
+  Enc_ClutchSlip { physical_value, 0, 100, 0.5, 0, "%"; }
+  Enc_GearboxSpeed { physical_value, 0, 9000, 0.25, 0, "rpm"; }
+  Enc_VehicleSpeed { physical_value, 0, 300, 0.01, 0, "km/h"; }
+  Enc_BrakePressure { physical_value, 0, 250, 0.1, 0, "bar"; }
+  Enc_SteeringAngle { physical_value, -780, 780, 0.1, 0, "deg"; }
+  Enc_YawRate { physical_value, -150, 150, 0.01, 0, "deg/s"; }
+  Enc_LateralAcceleration { physical_value, -20, 20, 0.001, 0, "m/s2"; }
+  Enc_WindowPosition { physical_value, 0, 100, 0.4, 0, "%"; }
+  Enc_AmbientLightLevel { physical_value, 0, 65535, 1, 0, "lux"; }
+  Enc_TempDegC_05_Offset40 { physical_value, -40, 87.5, 0.5, -40, "degC"; }
+  Enc_SetTemp { physical_value, 0, 31.5, 0.5, 0, "degC"; }
+  Enc_BlowerVoltage { physical_value, 0, 18, 0.01, 0, "V"; }
+  Enc_BatteryVoltage12V { physical_value, 0, 20, 0.001, 0, "V"; }
+  Enc_BatteryCurrent12V { physical_value, -500, 500, 0.01, 0, "A"; }
+  Enc_ElectricalLoad { physical_value, 0, 5000, 0.1, 0, "W"; }
+  Enc_LeadObjectDistance { physical_value, 0, 500, 0.1, 0, "m"; }
+  Enc_LeadObjectRelSpeed { physical_value, -150, 150, 0.01, 0, "km/h"; }
+  Enc_LaneOffset { physical_value, -5, 5, 0.001, 0, "m"; }
+  Enc_Odometer { physical_value, 0, 429496729.5, 0.1, 0, "km"; }
+  Enc_TripDistance { physical_value, 0, 6553.5, 0.1, 0, "km"; }
+  Enc_UptimeSeconds { physical_value, 0, 4294967295, 1, 0, "s"; }
+  Enc_Count8 { physical_value, 0, 255, 1, 0, ""; }
+  Enc_RoadGradient { physical_value, -100, 100, 0.01, 0, "%"; }
+}
+
+Signal_representation {
+  Enc_EngineSpeed: EngineSpeed;
+  Enc_EngineTorque: EngineTorque;
+  Enc_Percent_04: ThrottlePosition, AcceleratorPedal, EngineLoad, SolarLoad, FanSpeed, CompressorLoad, BatterySoc12V, AlternatorLoad, LeftLaneConfidence, RightLaneConfidence, VolumeLevel, ScreenBrightness, NetworkLoadEstimate, RainIntensity;
+  Enc_Boolean: EngineRunning, GearShiftActive, TorqueConverterLockup, DoorOpenFL, DoorOpenFR, DoorOpenRL, DoorOpenRR, TrunkOpen, HoodOpen, SeatbeltDriver, SeatbeltPassenger, IndicatorLeft, IndicatorRight, BrakeLight, ReverseLight, RecirculationActive, DefrostActive, ChargingActive, StarterRequest, LowVoltageWarning, EnergySavingMode, CruiseEnabled, LaneAssistAvailable, BlindSpotLeft, BlindSpotRight, NavigationActive, PhoneConnected, PowertrainWarning, ChassisWarning, BodyWarning, BatteryWarning, ParkingBrakeActive, DriveReady;
+  Enc_Counter4: PT_AliveCounter, PT_TempAliveCounter, TR_AliveCounter, TR_TempAliveCounter, BD_AccessAliveCounter, BD_LightAliveCounter, HVAC_AliveCounter, HVAC_ControlAliveCounter, BAT_AliveCounter, BAT_PowerAliveCounter, ADAS_CruiseAliveCounter, ADAS_LaneAliveCounter, INFO_DisplayAliveCounter, INFO_MediaAliveCounter, DIAG_HealthAliveCounter, DIAG_CounterAliveCounter, GW_StateAliveCounter, GW_HeartbeatAliveCounter;
+  Enc_TempDegC_1_Offset40: CoolantTemp, OilTemp, IntakeAirTemp, TransmissionOilTemp, BatteryTemp12V;
+  Enc_FuelRate: FuelRate;
+  Enc_ManifoldPressure: ManifoldPressure;
+  Enc_Gear: SelectedGear, ActualGear;
+  Enc_Mode4: TransmissionMode, ShiftRequest, CentralLockState, HeadlampState, WiperState, VentMode, MediaSource, DiagnosticSession, IgnitionMode, VehicleMode;
+  Enc_ClutchSlip: ClutchSlip;
+  Enc_GearboxSpeed: GearboxInputSpeed, GearboxOutputSpeed;
+  Enc_VehicleSpeed: WheelSpeedFL, WheelSpeedFR, WheelSpeedRL, WheelSpeedRR, CruiseSetSpeed, VehicleSpeed;
+  Enc_BrakePressure: BrakePressure;
+  Enc_SteeringAngle: SteeringAngle;
+  Enc_YawRate: YawRate;
+  Enc_LateralAcceleration: LateralAcceleration;
+  Enc_WindowPosition: WindowPositionFL, WindowPositionFR;
+  Enc_AmbientLightLevel: AmbientLightLevel;
+  Enc_TempDegC_05_Offset40: CabinTempFront, CabinTempRear, AmbientTemp, OutsideTempDisplay;
+  Enc_SetTemp: SetTempDriver, SetTempPassenger;
+  Enc_BlowerVoltage: BlowerVoltage;
+  Enc_BatteryVoltage12V: BatteryVoltage12V;
+  Enc_BatteryCurrent12V: BatteryCurrent12V;
+  Enc_ElectricalLoad: ElectricalLoad;
+  Enc_LeadObjectDistance: LeadObjectDistance;
+  Enc_LeadObjectRelSpeed: LeadObjectRelSpeed;
+  Enc_LaneOffset: LaneOffset;
+  Enc_Odometer: Odometer;
+  Enc_TripDistance: TripDistance;
+  Enc_UptimeSeconds: SimTimeSeconds, UptimeSeconds;
+  Enc_Count8: FaultCodeCount, IgnitionCycles, CommunicationErrorCount, ScenarioId;
+  Enc_RoadGradient: RoadGradient;
+}

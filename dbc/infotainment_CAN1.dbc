@@ -1,0 +1,33 @@
+VERSION "Infotainment vehicle simulation DBC CAN1"
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: PCSim REXGEN
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+
+BO_ 368 INFO_DisplayStatus: 8 PCSim
+ SG_ Odometer : 0|32@1+ (0.1,0) [0|429496729.5] "km" REXGEN
+ SG_ TripDistance : 32|16@1+ (0.1,0) [0|6553.5] "km" REXGEN
+ SG_ OutsideTempDisplay : 48|8@1+ (0.5,-40) [-40|87.5] "degC" REXGEN
+ SG_ INFO_DisplayAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+BO_ 369 INFO_MediaStatus: 8 PCSim
+ SG_ MediaSource : 0|4@1+ (1,0) [0|15] "" REXGEN
+ SG_ VolumeLevel : 8|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ NavigationActive : 16|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ PhoneConnected : 17|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ ScreenBrightness : 24|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ INFO_MediaAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+CM_ BO_ 368 "Fake cluster/display distance and outside temperature information.";
+CM_ BO_ 369 "Fake infotainment media and display state.";
+BA_ "GenMsgCycleTime" BO_ 368 1000;
+BA_ "GenMsgCycleTime" BO_ 369 1000;

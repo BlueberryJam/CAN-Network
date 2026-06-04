@@ -1,0 +1,35 @@
+VERSION "12V battery vehicle simulation DBC CAN1"
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: PCSim REXGEN
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+
+BO_ 336 BAT12_Status: 8 PCSim
+ SG_ BatteryVoltage12V : 0|16@1+ (0.001,0) [0|20] "V" REXGEN
+ SG_ BatteryCurrent12V : 16|16@1- (0.01,0) [-500|500] "A" REXGEN
+ SG_ BatterySoc12V : 32|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ AlternatorLoad : 40|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ ChargingActive : 48|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ BAT_AliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+BO_ 337 BAT12_PowerStatus: 8 PCSim
+ SG_ ElectricalLoad : 0|16@1+ (0.1,0) [0|5000] "W" REXGEN
+ SG_ BatteryTemp12V : 16|8@1+ (1,-40) [-40|215] "degC" REXGEN
+ SG_ StarterRequest : 24|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ LowVoltageWarning : 25|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ EnergySavingMode : 26|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ BAT_PowerAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+CM_ BO_ 336 "Fake 12V battery voltage, current, SOC, and charging state.";
+CM_ BO_ 337 "Fake electrical load and warning state.";
+BA_ "GenMsgCycleTime" BO_ 336 100;
+BA_ "GenMsgCycleTime" BO_ 337 500;

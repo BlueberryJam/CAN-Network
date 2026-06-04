@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "can-vehicle-sim"
+version = "0.1.0"
+description = "Lightweight vehicle CAN simulator for Kvaser Leaf and DBC validation."
+requires-python = ">=3.10"
+dependencies = [
+  "python-can>=4.4",
+  "cantools>=39.4",
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+can-vehicle-sim = "can_vehicle_sim.cli:main"
+can-vehicle-sim-gui = "can_vehicle_sim.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

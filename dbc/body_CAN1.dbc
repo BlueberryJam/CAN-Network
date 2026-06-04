@@ -1,0 +1,44 @@
+VERSION "Body vehicle simulation DBC CAN1"
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: PCSim REXGEN
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+
+BO_ 304 BD_AccessStatus: 8 PCSim
+ SG_ DoorOpenFL : 0|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ DoorOpenFR : 1|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ DoorOpenRL : 2|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ DoorOpenRR : 3|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ TrunkOpen : 4|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ HoodOpen : 5|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ CentralLockState : 8|4@1+ (1,0) [0|15] "" REXGEN
+ SG_ SeatbeltDriver : 16|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ SeatbeltPassenger : 17|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ WindowPositionFL : 24|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ WindowPositionFR : 32|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ BD_AccessAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+BO_ 305 BD_LightingStatus: 8 PCSim
+ SG_ HeadlampState : 0|4@1+ (1,0) [0|15] "" REXGEN
+ SG_ IndicatorLeft : 4|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ IndicatorRight : 5|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ BrakeLight : 6|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ ReverseLight : 7|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ WiperState : 8|4@1+ (1,0) [0|15] "" REXGEN
+ SG_ RainIntensity : 16|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ AmbientLightLevel : 24|16@1+ (1,0) [0|65535] "lux" REXGEN
+ SG_ BD_LightAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+CM_ BO_ 304 "Fake body access, lock, belt, and window state.";
+CM_ BO_ 305 "Fake exterior lighting, wiper, rain, and light level state.";
+BA_ "GenMsgCycleTime" BO_ 304 200;
+BA_ "GenMsgCycleTime" BO_ 305 100;

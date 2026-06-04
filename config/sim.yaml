@@ -1,0 +1,41 @@
+can:
+  interface: kvaser
+  networks:
+    CAN1:
+      channel: 0
+      bitrate: 500000
+      fd: false
+    CAN2:
+      channel: 1
+      bitrate: 500000
+      fd: false
+
+simulation:
+  scenario: urban
+  seed: 42
+  status_interval_s: 1.0
+  dry_run: false
+
+dbc:
+  directory: dbc
+  files:
+    - file: powertrain_CAN2.dbc
+      network: CAN2
+    - file: transmission_CAN2.dbc
+      network: CAN2
+    - file: chassis_CAN1.dbc
+      network: CAN1
+    - file: body_CAN1.dbc
+      network: CAN1
+    - file: hvac_CAN1.dbc
+      network: CAN1
+    - file: battery_12v_CAN1.dbc
+      network: CAN1
+    - file: adas_CAN1.dbc
+      network: CAN1
+    - file: infotainment_CAN1.dbc
+      network: CAN1
+    - file: diagnostics_CAN1.dbc
+      network: CAN1
+    - file: gateway_CAN1.dbc
+      network: CAN1

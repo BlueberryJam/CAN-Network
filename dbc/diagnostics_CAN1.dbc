@@ -1,0 +1,35 @@
+VERSION "Diagnostics vehicle simulation DBC CAN1"
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: PCSim REXGEN
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+
+BO_ 384 DIAG_HealthStatus: 8 PCSim
+ SG_ PowertrainWarning : 0|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ ChassisWarning : 1|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ BodyWarning : 2|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ BatteryWarning : 3|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ DiagnosticSession : 8|4@1+ (1,0) [0|15] "" REXGEN
+ SG_ FaultCodeCount : 16|8@1+ (1,0) [0|255] "" REXGEN
+ SG_ NetworkLoadEstimate : 24|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ DIAG_HealthAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+BO_ 385 DIAG_CounterStatus: 8 PCSim
+ SG_ IgnitionCycles : 0|16@1+ (1,0) [0|65535] "" REXGEN
+ SG_ UptimeSeconds : 16|32@1+ (1,0) [0|4294967295] "s" REXGEN
+ SG_ CommunicationErrorCount : 48|8@1+ (1,0) [0|255] "" REXGEN
+ SG_ DIAG_CounterAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+CM_ BO_ 384 "Fake diagnostic warning and network health state.";
+CM_ BO_ 385 "Fake diagnostic counters and uptime.";
+BA_ "GenMsgCycleTime" BO_ 384 500;
+BA_ "GenMsgCycleTime" BO_ 385 1000;

@@ -1,0 +1,35 @@
+VERSION "ADAS vehicle simulation DBC CAN1"
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: PCSim REXGEN
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+
+BO_ 352 ADAS_CruiseStatus: 8 PCSim
+ SG_ CruiseEnabled : 0|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ CruiseSetSpeed : 8|16@1+ (0.01,0) [0|300] "km/h" REXGEN
+ SG_ LeadObjectDistance : 24|16@1+ (0.1,0) [0|500] "m" REXGEN
+ SG_ LeadObjectRelSpeed : 40|16@1- (0.01,0) [-150|150] "km/h" REXGEN
+ SG_ ADAS_CruiseAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+BO_ 353 ADAS_LaneStatus: 8 PCSim
+ SG_ LaneAssistAvailable : 0|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ LaneOffset : 8|16@1- (0.001,0) [-5|5] "m" REXGEN
+ SG_ LeftLaneConfidence : 24|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ RightLaneConfidence : 32|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ BlindSpotLeft : 40|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ BlindSpotRight : 41|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ ADAS_LaneAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+CM_ BO_ 352 "Fake adaptive cruise and lead object information.";
+CM_ BO_ 353 "Fake lane keeping and blind spot information.";
+BA_ "GenMsgCycleTime" BO_ 352 100;
+BA_ "GenMsgCycleTime" BO_ 353 50;

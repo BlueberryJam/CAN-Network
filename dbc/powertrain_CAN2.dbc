@@ -1,0 +1,36 @@
+VERSION "Powertrain vehicle simulation DBC CAN2"
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: PCSim REXGEN
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+
+BO_ 256 PT_EngineStatus: 8 PCSim
+ SG_ EngineSpeed : 0|16@1+ (0.125,0) [0|8000] "rpm" REXGEN
+ SG_ EngineTorque : 16|16@1- (0.5,0) [-500|1000] "Nm" REXGEN
+ SG_ ThrottlePosition : 32|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ AcceleratorPedal : 40|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ EngineLoad : 48|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ EngineRunning : 56|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ PT_AliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+BO_ 257 PT_Temperatures: 8 PCSim
+ SG_ CoolantTemp : 0|8@1+ (1,-40) [-40|215] "degC" REXGEN
+ SG_ OilTemp : 8|8@1+ (1,-40) [-40|215] "degC" REXGEN
+ SG_ IntakeAirTemp : 16|8@1+ (1,-40) [-40|215] "degC" REXGEN
+ SG_ FuelRate : 24|16@1+ (0.01,0) [0|120] "L/h" REXGEN
+ SG_ ManifoldPressure : 40|16@1+ (0.1,0) [0|300] "kPa" REXGEN
+ SG_ PT_TempAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+CM_ BO_ 256 "Fake but realistic engine speed, torque, throttle, and load.";
+CM_ BO_ 257 "Fake but realistic powertrain temperatures and fuel consumption.";
+BA_ "GenMsgCycleTime" BO_ 256 20;
+BA_ "GenMsgCycleTime" BO_ 257 100;

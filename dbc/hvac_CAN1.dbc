@@ -1,0 +1,37 @@
+VERSION "HVAC vehicle simulation DBC CAN1"
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: PCSim REXGEN
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+
+BO_ 320 HVAC_CabinStatus: 8 PCSim
+ SG_ CabinTempFront : 0|8@1+ (0.5,-40) [-40|87.5] "degC" REXGEN
+ SG_ CabinTempRear : 8|8@1+ (0.5,-40) [-40|87.5] "degC" REXGEN
+ SG_ AmbientTemp : 16|8@1+ (0.5,-40) [-40|87.5] "degC" REXGEN
+ SG_ SetTempDriver : 24|8@1+ (0.5,0) [0|31.5] "degC" REXGEN
+ SG_ SetTempPassenger : 32|8@1+ (0.5,0) [0|31.5] "degC" REXGEN
+ SG_ SolarLoad : 40|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ HVAC_AliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+BO_ 321 HVAC_ControlStatus: 8 PCSim
+ SG_ FanSpeed : 0|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ CompressorLoad : 8|8@1+ (0.4,0) [0|100] "%" REXGEN
+ SG_ VentMode : 16|4@1+ (1,0) [0|15] "" REXGEN
+ SG_ RecirculationActive : 20|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ DefrostActive : 21|1@1+ (1,0) [0|1] "" REXGEN
+ SG_ BlowerVoltage : 24|16@1+ (0.01,0) [0|18] "V" REXGEN
+ SG_ HVAC_ControlAliveCounter : 60|4@1+ (1,0) [0|15] "" REXGEN
+
+CM_ BO_ 320 "Fake cabin, ambient, set-point, and solar load signals.";
+CM_ BO_ 321 "Fake HVAC actuator and control state.";
+BA_ "GenMsgCycleTime" BO_ 320 500;
+BA_ "GenMsgCycleTime" BO_ 321 200;

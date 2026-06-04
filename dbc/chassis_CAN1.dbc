@@ -1,0 +1,31 @@
+VERSION "Chassis vehicle simulation DBC CAN1"
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: PCSim REXGEN
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+
+BO_ 288 CH_WheelSpeeds: 8 PCSim
+ SG_ WheelSpeedFL : 0|16@1+ (0.01,0) [0|300] "km/h" REXGEN
+ SG_ WheelSpeedFR : 16|16@1+ (0.01,0) [0|300] "km/h" REXGEN
+ SG_ WheelSpeedRL : 32|16@1+ (0.01,0) [0|300] "km/h" REXGEN
+ SG_ WheelSpeedRR : 48|16@1+ (0.01,0) [0|300] "km/h" REXGEN
+
+BO_ 289 CH_Dynamics: 8 PCSim
+ SG_ BrakePressure : 0|16@1+ (0.1,0) [0|250] "bar" REXGEN
+ SG_ SteeringAngle : 16|16@1- (0.1,0) [-780|780] "deg" REXGEN
+ SG_ YawRate : 32|16@1- (0.01,0) [-150|150] "deg/s" REXGEN
+ SG_ LateralAcceleration : 48|16@1- (0.001,0) [-20|20] "m/s2" REXGEN
+
+CM_ BO_ 288 "Fake individual wheel speeds following the simulated vehicle speed.";
+CM_ BO_ 289 "Fake brake and vehicle dynamics signals.";
+BA_ "GenMsgCycleTime" BO_ 288 20;
+BA_ "GenMsgCycleTime" BO_ 289 20;
